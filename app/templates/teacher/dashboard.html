@@ -1,0 +1,46 @@
+{% extends "layouts/dashboard_layout.html" %}
+{% block title %}Teacher Dashboard — Digital College Platform{% endblock %}
+{% block page_heading %}Faculty Workspace{% endblock %}
+
+{% block dashboard_content %}
+<div class="stats-grid">
+  <div class="card" data-stagger-card>
+    <span class="badge badge-navy">Employee ID</span>
+    <div class="stat-card-value" style="font-size: 1.3rem;">
+      {{ profile.employee_id if profile else 'Unassigned' }}
+    </div>
+    <div class="text-muted" style="font-size: 0.84rem;">{{ profile.designation if profile else 'Profile pending' }}</div>
+  </div>
+  <div class="card" data-stagger-card>
+    <span class="badge badge-navy">Department</span>
+    <div class="stat-card-value" style="font-size: 1.3rem;">
+      {{ profile.department.code if profile and profile.department else '—' }}
+    </div>
+    <div class="text-muted" style="font-size: 0.84rem;">{{ profile.department.name if profile and profile.department else 'No department assigned' }}</div>
+  </div>
+  <div class="card" data-stagger-card>
+    <span class="badge badge-gold">Suspension Authority</span>
+    <div class="stat-card-value" style="font-size: 1.3rem;">
+      {{ 'Authorized' if profile and profile.can_suspend_students else 'Restricted' }}
+    </div>
+    <div class="text-muted" style="font-size: 0.84rem;">Controlled by College Admin</div>
+  </div>
+  <div class="card" data-stagger-card>
+    <span class="badge badge-gold">College Notices</span>
+    <div class="stat-card-value" style="font-size: 1.3rem;">
+      {{ 'Authorized' if profile and profile.can_publish_college_notices else 'Department Only' }}
+    </div>
+    <div class="text-muted" style="font-size: 0.84rem;">Notice publishing scope</div>
+  </div>
+</div>
+
+<div class="empty-state" data-stagger-card>
+  <div class="empty-state-icon"><i data-lucide="book-open-check" width="24" height="24"></i></div>
+  <h3>Faculty Modules Ready for Phase 3–5</h3>
+  <p>
+    Your workspace is protected by role-based access control. Group management, real-time
+    group chat, per-hour attendance, CIA 1 &amp; 2 mark entry, and discipline tools will
+    populate from live database records in upcoming phases.
+  </p>
+</div>
+{% endblock %}

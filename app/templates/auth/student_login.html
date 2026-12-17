@@ -1,0 +1,45 @@
+{% extends "layouts/auth_layout.html" %}
+{% block title %}Student Login — Digital College Platform{% endblock %}
+
+{% block auth_content %}
+<div class="card animate-enter">
+  <span class="badge badge-navy" style="margin-bottom: 0.75rem;">Student Portal</span>
+  <h1 style="font-size: 1.5rem;">Student Sign In</h1>
+  <p style="font-size: 0.92rem;">Sign in with your college registration number to view your personal academic hub.</p>
+
+  <form method="POST" action="{{ url_for('auth.student_login') }}" data-loading-form>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="form-group">
+      <label class="form-label" for="registration_number">College Registration Number</label>
+      <input class="form-control" type="text" id="registration_number" name="registration_number" autocomplete="username" required placeholder="e.g., 612321104001">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="password">Password</label>
+      <div class="input-wrapper">
+        <input class="form-control has-toggle" type="password" id="password" name="password" autocomplete="current-password" required placeholder="Enter your password">
+        <button type="button" class="password-toggle" data-toggle-password="password" aria-label="Show password" aria-pressed="false">
+          <i data-lucide="eye" width="18" height="18"></i>
+        </button>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; font-size: 0.875rem;">
+      <label style="display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer;">
+        <input type="checkbox" name="remember" value="1"> Keep session signed in
+      </label>
+      <a href="{{ url_for('auth.forgot_password', role='student') }}">Forgot password?</a>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block" data-loading-text="Signing in...">
+      Sign In as Student
+    </button>
+  </form>
+
+  <div class="auth-footer-links">
+    <a href="{{ url_for('auth.login_selector') }}">&larr; All Login Portals</a>
+    <a href="{{ url_for('auth.student_register') }}">New Student? Activate Account</a>
+  </div>
+</div>
+{% endblock %}

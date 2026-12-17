@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+  <div class="auth-orb auth-orb-1" aria-hidden="true"></div>
+  <div class="auth-orb auth-orb-2" aria-hidden="true"></div>
+
+  <div class="auth-container {% block auth_width %}auth-container-narrow{% endblock %}">
+    <div style="text-align: center; margin-bottom: 1.5rem;">
+      <a href="{{ url_for('public.landing') }}" class="brand-lockup" style="justify-content: center;">
+        <span class="brand-mark"><i data-lucide="graduation-cap" width="20" height="20"></i></span>
+        <span class="brand-meta" style="text-align: left;">
+          <span class="brand-title">Digital College Platform</span>
+          <span class="brand-sub">Sengunthar Engineering College</span>
+        </span>
+      </a>
+    </div>
+
+    {% include "components/flash_messages.html" %}
+    {% block auth_content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

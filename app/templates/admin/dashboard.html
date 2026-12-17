@@ -1,0 +1,74 @@
+{% extends "layouts/dashboard_layout.html" %}
+{% block title %}Administrator Dashboard — Digital College Platform{% endblock %}
+{% block page_heading %}Administration Overview{% endblock %}
+
+{% block dashboard_content %}
+<div class="stats-grid">
+  <div class="card" data-stagger-card>
+    <span class="badge badge-navy">Departments</span>
+    <div class="stat-card-value tabular-nums" data-count-up="{{ stats.departments }}">{{ stats.departments }}</div>
+    <div class="text-muted" style="font-size: 0.84rem;">Active academic departments</div>
+  </div>
+  <div class="card" data-stagger-card>
+    <span class="badge badge-navy">Faculty Accounts</span>
+    <div class="stat-card-value tabular-nums" data-count-up="{{ stats.teachers }}">{{ stats.teachers }}</div>
+    <div class="text-muted" style="font-size: 0.84rem;">{{ stats.active_keys }} unused invitation key(s)</div>
+  </div>
+  <div class="card" data-stagger-card>
+    <span class="badge badge-navy">Student Accounts</span>
+    <div class="stat-card-value tabular-nums" data-count-up="{{ stats.students }}">{{ stats.students }}</div>
+    <div class="text-muted" style="font-size: 0.84rem;">{{ stats.roster_entries }} total roster record(s)</div>
+  </div>
+  <div class="card" data-stagger-card>
+    <span class="badge badge-gold">Platform Phase</span>
+    <div class="stat-card-value">Phase 1</div>
+    <div class="text-muted" style="font-size: 0.84rem;">Working skeleton &amp; RBAC active</div>
+  </div>
+</div>
+
+<div class="dashboard-grid-2">
+  <section class="card" data-stagger-card>
+    <h2 style="font-size: 1.15rem; margin-bottom: 0.35rem;">Configurable Institutional Policies</h2>
+    <p style="font-size: 0.88rem; margin-bottom: 1rem;">
+      Thresholds and grading rules are stored in the database rather than hardcoded.
+    </p>
+    {% if settings %}
+      <div style="display: grid; gap: 0.75rem;">
+        {% for item in settings %}
+          <div style="padding: 0.85rem 1rem; border: 1px solid var(--color-border); border-radius: 10px; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+            <div>
+              <strong style="font-size: 0.9rem;">{{ item.setting_key }}</strong>
+              <div class="text-muted" style="font-size: 0.8rem;">{{ item.description }}</div>
+            </div>
+            {% if item.setting_value_json.get('configured') %}
+              <span class="badge badge-success">Configured</span>
+            {% else %}
+              <span class="badge badge-muted">Pending Setup</span>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3>No Settings Seeded</h3>
+        <p>Run <code>flask seed-college</code> to initialize institutional defaults.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="card" data-stagger-card>
+    <h2 style="font-size: 1.15rem; margin-bottom: 0.35rem;">Next Build Milestones</h2>
+    <p style="font-size: 0.88rem; margin-bottom: 1rem;">
+      Management workflows will unlock sequentially across upcoming phases.
+    </p>
+    <div class="empty-state" style="padding: 2rem 1.25rem;">
+      <div class="empty-state-icon"><i data-lucide="key-round" width="22" height="22"></i></div>
+      <h3>Phase 2 &amp; 3 Queued</h3>
+      <p style="margin-bottom: 0;">
+        Teacher invitation key generation, student roster activation codes, permission toggles,
+        and department/section management will be implemented next.
+      </p>
+    </div>
+  </section>
+</div>
+{% endblock %}

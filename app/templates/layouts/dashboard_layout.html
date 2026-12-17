@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="app-shell">
+  <div class="sidebar-backdrop" data-sidebar-backdrop></div>
+
+  <aside class="sidebar" data-sidebar aria-label="Dashboard navigation">
+    <a href="{{ url_for('auth.role_home') }}" class="brand-lockup" style="padding: 0.25rem 0.5rem;">
+      <span class="brand-mark"><i data-lucide="graduation-cap" width="20" height="20"></i></span>
+      <span class="brand-meta">
+        <span class="brand-title">Digital Campus</span>
+        <span class="brand-sub">{{ current_user.role_label }}</span>
+      </span>
+    </a>
+
+    <nav class="sidebar-nav">
+      {% if current_user.role == 'admin' %}
+        <div class="sidebar-section-label">Administration</div>
+        <a class="sidebar-link {% if active_nav == 'overview' %}is-active{% endif %}" href="{{ url_for('admin.dashboard') }}">
+          <i data-lucide="layout-dashboard" width="18" height="18"></i> Overview
+        </a>
+        <a class="sidebar-link {% if active_nav == 'teachers' %}is-active{% endif %}" href="{{ url_for('admin.module_placeholder', section='teachers') }}">
+          <i data-lucide="key-round" width="18" height="18"></i> Teachers &amp; Keys
+        </a>
+        <a class="sidebar-link {% if active_nav == 'students' %}is-active{% endif %}" href="{{ url_for('admin.module_placeholder', section='students') }}">
+          <i data-lucide="users" width="18" height="18"></i> Student Roster
+        </a>
+        <a class="sidebar-link {% if active_nav == 'departments' %}is-active{% endif %}" href="{{ url_for('admin.module_placeholder', section='departments') }}">
+          <i data-lucide="building-2" width="18" height="18"></i> Departments
+        </a>
+        <a class="sidebar-link {% if active_nav == 'notices' %}is-active{% endif %}" href="{{ url_for('admin.module_placeholder', section='notices') }}">
+          <i data-lucide="megaphone" width="18" height="18"></i> Notice Board
+        </a>
+        <a class="sidebar-link {% if active_nav == 'discipline' %}is-active{% endif %}" href="{{ url_for('admin.module_placeholder', section='discipline') }}">
+          <i data-lucide="scale" width="18" height="18"></i> Discipline &amp; Audits
+        </a>
+        <a class="sidebar-link {% if active_nav == 'settings' %}is-active{% endif %}" href="{{ url_for('admin.module_placeholder', section='settings') }}">
+          <i data-lucide="sliders-horizontal" width="18" height="18"></i> Academic Settings
+        </a>
+      {% elif current_user.role == 'teacher' %}
+        <div class="sidebar-section-label">Faculty Workspace</div>
+        <a class="sidebar-link {% if active_nav == 'overview' %}is-active{% endif %}" href="{{ url_for('teacher.dashboard') }}">
+          <i data-lucide="layout-dashboard" width="18" height="18"></i> Overview
+        </a>
+        <a class="sidebar-link {% if active_nav == 'groups' %}is-active{% endif %}" href="{{ url_for('teacher.module_placeholder', section='groups') }}">
+          <i data-lucide="messages-square" width="18" height="18"></i> Groups &amp; Chat
+        </a>
+        <a class="sidebar-link {% if active_nav == 'attendance' %}is-active{% endif %}" href="{{ url_for('teacher.module_placeholder', section='attendance') }}">
+          <i data-lucide="calendar-check" width="18" height="18"></i> Attendance
+        </a>
+        <a class="sidebar-link {% if active_nav == 'marks' %}is-active{% endif %}" href="{{ url_for('teacher.module_placeholder', section='marks') }}">
+          <i data-lucide="clipboard-list" width="18" height="18"></i> CIA &amp; Marks
+        </a>
+        <a class="sidebar-link {% if active_nav == 'notices' %}is-active{% endif %}" href="{{ url_for('teacher.module_placeholder', section='notices') }}">
+          <i data-lucide="megaphone" width="18" height="18"></i> Notice Board
+        </a>
+        <a class="sidebar-link {% if active_nav == 'discipline' %}is-active{% endif %}" href="{{ url_for('teacher.module_placeholder', section='discipline') }}">
+          <i data-lucide="shield-alert" width="18" height="18"></i> Discipline
+        </a>
+      {% elif current_user.role == 'student' %}
+        <div class="sidebar-section-label">Student Hub</div>
+        <a class="sidebar-link {% if active_nav == 'overview' %}is-active{% endif %}" href="{{ url_for('student.dashboard') }}">
+          <i data-lucide="layout-dashboard" width="18" height="18"></i> Dashboard
+        </a>
+        <a class="sidebar-link {% if active_nav == 'radar' %}is-active{% endif %}" href="{{ url_for('student.module_placeholder', section='radar') }}">
+          <i data-lucide="radar" width="18" height="18"></i> Student Radar
+        </a>
+        <a class="sidebar-link {% if active_nav == 'attendance' %}is-active{% endif %}" href="{{ url_for('student.module_placeholder', section='attendance') }}">
+          <i data-lucide="calendar-check" width="18" height="18"></i> Attendance
+        </a>
+        <a class="sidebar-link {% if active_nav == 'cia' %}is-active{% endif %}" href="{{ url_for('student.module_placeholder', section='cia') }}">
+          <i data-lucide="file-bar-chart-2" width="18" height="18"></i> CIA Marks
+        </a>
+        <a class="sidebar-link {% if active_nav == 'results' %}is-active{% endif %}" href="{{ url_for('student.module_placeholder', section='results') }}">
+          <i data-lucide="award" width="18" height="18"></i> Semester Results
+        </a>
+        <a class="sidebar-link {% if active_nav == 'timetable' %}is-active{% endif %}" href="{{ url_for('student.module_placeholder', section='timetable') }}">
+          <i data-lucide="clock" width="18" height="18"></i> Timetable
+        </a>
+        <a class="sidebar-link {% if active_nav == 'groups' %}is-active{% endif %}" href="{{ url_for('student.module_placeholder', section='groups') }}">
+          <i data-lucide="messages-square" width="18" height="18"></i> My Groups
+        </a>
+        <a class="sidebar-link {% if active_nav == 'notices' %}is-active{% endif %}" href="{{ url_for('student.module_placeholder', section='notices') }}">
+          <i data-lucide="megaphone" width="18" height="18"></i> Notice Board
+        </a>
+        <a class="sidebar-link {% if active_nav == 'discipline' %}is-active{% endif %}" href="{{ url_for('student.module_placeholder', section='discipline') }}">
+          <i data-lucide="shield" width="18" height="18"></i> Discipline
+        </a>
+      {% endif %}
+    </nav>
+
+    <div style="border-top: 1px solid var(--color-border); padding-top: 1rem;">
+      <form method="POST" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-outline btn-sm btn-block">
+          <i data-lucide="log-out" width="16" height="16"></i> Sign Out
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="main-workspace">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="mobile-menu-btn" data-sidebar-open aria-label="Toggle navigation menu" aria-expanded="false">
+          <i data-lucide="menu" width="20" height="20"></i>
+        </button>
+        <div>
+          <strong style="font-size: 1rem;">{% block page_heading %}Workspace{% endblock %}</strong>
+          <div class="text-muted" style="font-size: 0.78rem;">Sengunthar Engineering College</div>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <span class="badge badge-gold">{{ current_user.role_label }}</span>
+        <span style="font-size: 0.88rem; font-weight: 600;">{{ current_user.full_name }}</span>
+      </div>
+    </header>
+
+    <main class="workspace-content">
+      {% include "components/flash_messages.html" %}
+      {% block dashboard_content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+{% block dashboard_js %}{% endblock %}
+{% endblock %}

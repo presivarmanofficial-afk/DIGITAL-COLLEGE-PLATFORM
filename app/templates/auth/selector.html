@@ -1,0 +1,59 @@
+{% extends "layouts/auth_layout.html" %}
+{% block title %}Select Portal — Digital College Platform{% endblock %}
+{% block auth_width %}{% endblock %}
+
+{% block auth_content %}
+<div class="auth-header animate-enter">
+  <span class="badge badge-gold">Role-Verified Access</span>
+  <h1 style="margin-top: 0.75rem;">Choose your campus portal</h1>
+  <p>Select your institutional role to open its dedicated authentication interface.</p>
+</div>
+
+<div class="role-grid">
+  <section class="card card-interactive role-card" data-stagger-card>
+    <div>
+      <div class="role-card-icon"><i data-lucide="shield-check" width="24" height="24"></i></div>
+      <h2>College Administrator</h2>
+      <p style="font-size: 0.92rem;">Institutional oversight, faculty invitation keys, student roster activation, and policy settings.</p>
+    </div>
+    <div>
+      <a href="{{ url_for('auth.admin_login') }}" class="btn btn-primary btn-block">
+        Administrator Login <i data-lucide="arrow-right" width="16" height="16"></i>
+      </a>
+      <p class="form-hint" style="text-align: center; margin-top: 0.65rem;">Provisioned securely via college setup.</p>
+    </div>
+  </section>
+
+  <section class="card card-interactive role-card" data-stagger-card>
+    <div>
+      <div class="role-card-icon"><i data-lucide="book-open-check" width="24" height="24"></i></div>
+      <h2>Teacher / Faculty</h2>
+      <p style="font-size: 0.92rem;">Manage authorized groups, real-time group chat, attendance, CIA marks, notices, and discipline.</p>
+    </div>
+    <div style="display: grid; gap: 0.55rem;">
+      <a href="{{ url_for('auth.teacher_login') }}" class="btn btn-primary btn-block">
+        Teacher Login <i data-lucide="arrow-right" width="16" height="16"></i>
+      </a>
+      <a href="{{ url_for('auth.teacher_register') }}" class="btn btn-outline btn-block btn-sm">
+        Register with Invitation Key
+      </a>
+    </div>
+  </section>
+
+  <section class="card card-interactive role-card" data-stagger-card>
+    <div>
+      <div class="role-card-icon"><i data-lucide="user-graduate" width="24" height="24"></i></div>
+      <h2>Student</h2>
+      <p style="font-size: 0.92rem;">Personal academic hub, attendance, CIA &amp; semester results, timetable, Student Radar, and group chat.</p>
+    </div>
+    <div style="display: grid; gap: 0.55rem;">
+      <a href="{{ url_for('auth.student_login') }}" class="btn btn-primary btn-block">
+        Student Login <i data-lucide="arrow-right" width="16" height="16"></i>
+      </a>
+      <a href="{{ url_for('auth.student_register') }}" class="btn btn-accent btn-block btn-sm">
+        Activate Student Account
+      </a>
+    </div>
+  </section>
+</div>
+{% endblock %}

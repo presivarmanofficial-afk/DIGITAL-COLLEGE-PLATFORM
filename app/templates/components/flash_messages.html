@@ -1,0 +1,13 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div aria-live="polite">
+      {% for category, message in messages %}
+        {% set alert_class = 'alert-' + (category if category in ['success', 'error', 'warning', 'info'] else 'info') %}
+        <div class="alert {{ alert_class }}" role="alert">
+          <i data-lucide="{% if category == 'success' %}check-circle-2{% elif category == 'error' %}alert-circle{% elif category == 'warning' %}alert-triangle{% else %}info{% endif %}" width="18" height="18"></i>
+          <div>{{ message }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}

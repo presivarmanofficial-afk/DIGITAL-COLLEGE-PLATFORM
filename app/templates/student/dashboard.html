@@ -1,0 +1,54 @@
+{% extends "layouts/dashboard_layout.html" %}
+{% block title %}Student Dashboard — Digital College Platform{% endblock %}
+{% block page_heading %}Personal Academic Hub{% endblock %}
+
+{% block dashboard_content %}
+<div class="card" style="margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;" data-stagger-card>
+  <div>
+    <span class="badge badge-navy" style="margin-bottom: 0.4rem;">Student Identity</span>
+    <h2 style="font-size: 1.25rem; margin-bottom: 0.15rem;">{{ current_user.full_name }}</h2>
+    <div class="text-muted" style="font-size: 0.88rem;">
+      Reg No: <strong>{{ profile.registration_number if profile else 'Pending Roster Link' }}</strong>
+      {% if profile and profile.department %} · {{ profile.department.code }}{% endif %}
+      {% if profile and profile.section %} · Section {{ profile.section.name }}{% endif %}
+      {% if profile %} · Semester {{ profile.current_semester }}{% endif %}
+    </div>
+  </div>
+  <a href="{{ url_for('student.module_placeholder', section='radar') }}" class="btn btn-outline btn-sm">
+    <i data-lucide="radar" width="16" height="16"></i> Open Student Radar
+  </a>
+</div>
+
+<div class="stats-grid">
+  <div class="card" data-stagger-card>
+    <span class="badge badge-muted">Attendance</span>
+    <div class="stat-card-value">—</div>
+    <div class="text-muted" style="font-size: 0.82rem;">No attendance records yet</div>
+  </div>
+  <div class="card" data-stagger-card>
+    <span class="badge badge-muted">CIA 1</span>
+    <div class="stat-card-value">—</div>
+    <div class="text-muted" style="font-size: 0.82rem;">No CIA 1 marks published</div>
+  </div>
+  <div class="card" data-stagger-card>
+    <span class="badge badge-muted">CIA 2</span>
+    <div class="stat-card-value">—</div>
+    <div class="text-muted" style="font-size: 0.82rem;">No CIA 2 marks published</div>
+  </div>
+  <div class="card" data-stagger-card>
+    <span class="badge badge-muted">Latest Semester</span>
+    <div class="stat-card-value">—</div>
+    <div class="text-muted" style="font-size: 0.82rem;">No semester results yet</div>
+  </div>
+</div>
+
+<div class="empty-state" data-stagger-card>
+  <div class="empty-state-icon"><i data-lucide="radar" width="24" height="24"></i></div>
+  <h3>No Academic Records Published Yet</h3>
+  <p>
+    In line with our strict data-integrity policy, this dashboard displays only verified database
+    records. Attendance, CIA marks, semester results, timetable, and Student Radar alerts will
+    appear here automatically once academic modules are activated in Phases 5–6.
+  </p>
+</div>
+{% endblock %}

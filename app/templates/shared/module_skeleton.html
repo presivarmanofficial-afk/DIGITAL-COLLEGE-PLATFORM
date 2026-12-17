@@ -1,0 +1,16 @@
+{% extends "layouts/dashboard_layout.html" %}
+{% block title %}{{ page_title }} — Digital College Platform{% endblock %}
+{% block page_heading %}{{ page_title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="empty-state animate-enter">
+  <div class="empty-state-icon"><i data-lucide="layers" width="24" height="24"></i></div>
+  <span class="badge badge-gold" style="margin-bottom: 0.75rem;">Scheduled for {{ target_phase }}</span>
+  <h3>{{ page_title }}</h3>
+  <p>
+    This module is part of the Phase 1 navigation skeleton and access-control structure.
+    Full database workflows for this section will be implemented in {{ target_phase }}.
+  </p>
+  <a href="{{ url_for('auth.role_home') }}" class="btn btn-outline btn-sm">Back to Dashboard Overview</a>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "layouts/auth_layout.html" %}
+{% block title %}Student Activation — Digital College Platform{% endblock %}
+
+{% block auth_content %}
+<div class="card animate-enter">
+  <span class="badge badge-gold" style="margin-bottom: 0.75rem;">Roster + Activation Code</span>
+  <h1 style="font-size: 1.5rem;">Student Account Registration</h1>
+  <p style="font-size: 0.92rem;">Verify your college registration number with your single-use, college-issued activation code.</p>
+
+  <div class="alert alert-info" style="font-size: 0.85rem;">
+    <i data-lucide="info" width="17" height="17"></i>
+    <div>Phase 1 skeleton interface: Roster &amp; expiring activation code verification activates in Phase 2.</div>
+  </div>
+
+  <form method="POST" action="{{ url_for('auth.student_register') }}" data-loading-form>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="form-group">
+      <label class="form-label" for="registration_number">College Registration Number</label>
+      <input class="form-control" type="text" id="registration_number" name="registration_number" required placeholder="e.g., 612321104001">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="activation_code">College-Issued Activation Code</label>
+      <input class="form-control" type="text" id="activation_code" name="activation_code" required placeholder="Enter single-use activation code">
+      <p class="form-hint">Codes are single-use and expire automatically after the institution's configured window.</p>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="password">Create Password</label>
+      <div class="input-wrapper">
+        <input class="form-control has-toggle" type="password" id="password" name="password" minlength="8" required placeholder="Minimum 8 characters">
+        <button type="button" class="password-toggle" data-toggle-password="password" aria-label="Show password" aria-pressed="false">
+          <i data-lucide="eye" width="18" height="18"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="confirm_password">Confirm Password</label>
+      <div class="input-wrapper">
+        <input class="form-control has-toggle" type="password" id="confirm_password" name="confirm_password" minlength="8" required placeholder="Re-enter password">
+        <button type="button" class="password-toggle" data-toggle-password="confirm_password" aria-label="Show password" aria-pressed="false">
+          <i data-lucide="eye" width="18" height="18"></i>
+        </button>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block" data-loading-text="Verifying roster...">
+      Verify &amp; Create Account
+    </button>
+  </form>
+
+  <div class="auth-footer-links">
+    <a href="{{ url_for('auth.student_login') }}">&larr; Student Login</a>
+    <a href="{{ url_for('auth.login_selector') }}">All Portals</a>
+  </div>
+</div>
+{% endblock %}
